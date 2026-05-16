@@ -1,0 +1,106 @@
+:root {
+  --font-sans: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+
+  --unit-xs: 0.5rem;
+  --unit-sm: 0.875rem;
+  --unit-md: 1rem;
+  --unit-lg: 1.125rem;
+  --unit-xl: 1.5rem;
+  --unit-xxl: 4rem;
+  --unit-textmax: 42rem;
+
+  --color-bg: #e6e2e0;
+  --color-text: #151515;
+  --color-textdim: #888;
+  --color-surface: #d3d3d1;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: var(--unit-textmax);
+  margin: 0 auto;
+}
+
+h1 { 
+  font-family: var(--font-serif);
+  font-weight: normal;
+  font-size: 3rem;
+  color: var(--color-text);
+  line-height: 0.75;
+  text-wrap: balance;
+}
+h2 {
+  margin-top: calc(2 * var(--unit-xl));
+  font-weight: 600;
+  font-size: var(--unit-xl);
+}
+h3 {
+  font-family: var(--font-serif);
+  font-weight: normal;
+  font-size: var(--unit-xl);
+  color: var(--color-text);
+  text-wrap: balance;
+}
+body { 
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  padding: var(--unit-xxl) clamp(1rem, 7dvw, 56px);
+}
+
+p, li, dd, dt {
+  font-family: var(--font-serif);
+  font-size: var(--unit-lg);
+  text-wrap: pretty;
+  font-variant-numeric: oldstyle-nums;
+}
+
+dt { font-weight: 600; margin-top: var(--unit-lg);}
+dd { margin-left: 0; color: var(--color-text);}
+
+a {
+  color: var(--color-text);
+  text-decoration-color: var(--color-textdim);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+a:hover {color: var(--color-textdim)}
+
+img {
+  border-radius: 8px;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+.note {
+  border: 1px solid blue;
+  border-radius: 3px;
+  padding: 0.5em 1em;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .two-col {
+    grid-template-columns: 1fr 400px;
+    align-items: top;
+  }
+}
+
+.two-col img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
